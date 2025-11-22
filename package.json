@@ -1,0 +1,10 @@
+{
+  "name": "web-ar-authoring-etsy",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "http-server public -c-1 -p 8080"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}

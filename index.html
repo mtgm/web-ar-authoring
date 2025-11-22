@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AR Authoring Tool</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div id="sidebar">
+    <p>Model Tree</p>
+    <input type="file" id="fileInput" accept=".glb">
+    <button id="loadDefault">Varsayılan Model</button>
+    <div id="treeContainer"></div>
+  </div>
+
+  <div id="viewport"></div>
+
+  <!-- Three.js yükleme -->
+  <script type="module" src="./js/viewer.js"></script>
+</body>
+</html>
