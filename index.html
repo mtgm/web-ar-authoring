@@ -1,22 +1,74 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <title>AR Authoring Tool</title>
-  <link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web AR Destekli 3D Model Authoring & Etsy Sistemi</title>
+    
+    <style>
+        body { margin: 0; overflow: hidden; font-family: sans-serif; }
+        #viewer-container {
+            width: calc(100vw - 300px); /* Sağ panelden kalan genişlik */
+            height: 100vh;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        #right-panel {
+            width: 300px;
+            height: 100vh;
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: #f4f4f4;
+            border-left: 1px solid #ccc;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        #authoring-panel, #tree-view { padding: 10px; }
+        #tree-view { flex-grow: 1; }
+        button { padding: 8px; margin: 5px 0; cursor: pointer; }
+        .highlighted { background-color: #add8e6; font-weight: bold; }
+        .step-item { padding: 5px; border-bottom: 1px dotted #ccc; cursor: pointer; }
+    </style>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 <body>
+    <div id="viewer-container"></div>
+    
+    <div id="right-panel">
+        
+        <div id="authoring-panel">
+            <h3>⚙️ Montaj Adımları</h3>
+            <button id="add-step-btn">➕ Yeni Adım Ekle</button>
+            <ul id="step-list" style="list-style-type: none; padding: 0;">
+                </ul>
+            
+            <div id="step-controls">
+                <h4>Seçili Adım: Yok</h4>
+                <button id="record-position-btn" disabled>💾 Pozisyonu Kaydet (EndMatrix)</button>
+                <button id="view-step-btn" disabled>▶️ Adımı Oynat</button>
+            </div>
+            <hr>
+            <button id="export-json-btn">⬇️ Montaj JSON Dışa Aktar</button>
+        </div>
 
-  <div id="sidebar">
-    <p>Model Tree</p>
-    <input type="file" id="fileInput" accept=".glb">
-    <button id="loadDefault">Varsayılan Model</button>
-    <div id="treeContainer"></div>
-  </div>
+        <div id="tree-view">
+            <h3>Model Hiyerarşisi</h3>
+            <ul id="model-tree-list" style="list-style-type: none; padding: 0;">
+                </ul>
+        </div>
+    </div>
 
-  <div id="viewport"></div>
-
-  <!-- Three.js yükleme -->
-  <script type="module" src="./js/viewer.js"></script>
+    <script type="module" src="js/viewer.js"></script>
 </body>
 </html>
